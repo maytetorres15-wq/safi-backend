@@ -25,8 +25,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ⚠️ API KEY: lee de variable de entorno (recomendado) o usa un valor por defecto.
+# ⚠️ API KEY: lee de variable de entorno (recomendado)
 API_KEY = os.environ.get("GROQ_API_KEY")
+
+# 🔧 ESTAS DOS LÍNEAS FALTABAN (¡aquí estaba el error!)
+MODELO = "openai/gpt-oss-20b"
+URL_GROQ = "https://api.groq.com/openai/v1/chat/completions"
 
 # =========================================
 # CATÁLOGO DE NPCs
